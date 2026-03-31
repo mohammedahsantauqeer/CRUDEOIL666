@@ -1,0 +1,32 @@
+data:
+  start_date: "2015-01-01"
+  end_date: null
+
+database:
+  path: "data/crude_oil.db"
+
+eia:
+  base_url: "https://api.eia.gov/v2/"
+  request_delay_seconds: 1.0
+
+fred:
+  base_url: "https://api.stlouisfed.org/fred/series/observations"
+  request_delay_seconds: 0.5
+
+yfinance:
+  tickers:
+    wti_futures: "CL=F"
+    brent_futures: "BZ=F"
+    ovx: "^OVX"
+    vix: "^VIX"
+    sp500: "^GSPC"
+    usd_index: "DX-Y.NYB"
+
+logging:
+  level: "INFO"
+  file: "logs/ingestion.log"
+
+preprocessing:
+  refinery_capacity_kbpd: 18400
+  output_csv: "data/features.csv"
+

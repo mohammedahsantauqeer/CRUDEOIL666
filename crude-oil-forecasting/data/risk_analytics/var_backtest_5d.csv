@@ -1,0 +1,3 @@
+horizon,confidence,method,expected_exceedance_rate,actual_exceedance_rate,exceedance_count,total_days,status,kupiec_statistic,kupiec_p_value
+5d,0.95,Monte Carlo,0.050000000000000044,0.01454234388366125,51,3507,FAIL,127.31878079824466,1.582068540536223e-29
+5d,0.99,Monte Carlo,0.010000000000000009,0.00427715996578272,15,3507,PASS,14.776918775451918,0.00012100760095821516
