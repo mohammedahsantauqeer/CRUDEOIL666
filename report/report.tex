@@ -1,0 +1,82 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{chngcntr}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.multipart,fit,calc}
+\input{diagrams/architecture}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}
+
+\geometry{left=1.25in,right=1in,top=1in,bottom=1in}
+\setstretch{1.5}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\pagestyle{plain}
+
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Table.}
+
+\titleformat{\chapter}[display]
+  {\bfseries\fontsize{16}{18}\selectfont\centering}
+  {\MakeUppercase{\chaptername\ \thechapter}}
+  {1ex}
+  {\MakeUppercase}
+
+\titleformat{\section}
+  {\bfseries\fontsize{14}{16}\selectfont}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsection}{1em}{}
+
+\begin{document}
+
+\input{frontmatter/titlepage}
+\pagenumbering{roman}
+\input{frontmatter/certificate}
+\input{frontmatter/declaration}
+\input{frontmatter/acknowledgement}
+\input{frontmatter/abstract}
+\input{frontmatter/lof}
+\input{frontmatter/lot}
+\input{frontmatter/acronyms}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/chapter5}
+\input{chapters/chapter6}
+\input{chapters/chapter7}
+\input{chapters/chapter8}
+\input{chapters/chapter9}
+\input{chapters/chapter10}
+\input{chapters/chapter11}
+\input{chapters/chapter12}
+
+\printbibliography[title={REFERENCES}]
+
+\appendix
+\input{appendix/appendix1}
+\input{appendix/appendix2}
+
+\end{document}

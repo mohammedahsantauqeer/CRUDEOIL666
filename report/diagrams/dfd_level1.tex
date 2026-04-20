@@ -1,0 +1,27 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=1.0cm and 0.8cm]
+\tikzstyle{proc}=[draw,rectangle,minimum width=2.1cm,minimum height=0.9cm,align=center]
+\tikzstyle{store}=[draw,rectangle,minimum width=2.8cm,minimum height=0.9cm,align=center]
+\node[proc] (m1) {Module 1\\Ingestion};
+\node[proc,right=of m1] (m2) {Module 2\\Preprocessing};
+\node[proc,right=of m2] (m3) {Module 3\\Models};
+\node[proc,right=of m3] (m4) {Module 4\\Risk};
+\node[proc,right=of m4] (m5) {Module 5\\Dashboard};
+\node[store,below=of m2] (s1) {SQLite: Raw Tables};
+\node[store,below=of m4] (s2) {SQLite: Features/Predictions};
+\draw[->] (m1) -- (m2);
+\draw[->] (m2) -- (m3);
+\draw[->] (m3) -- (m4);
+\draw[->] (m4) -- (m5);
+\draw[->] (m1) -- (s1);
+\draw[->] (s1) -- (m2);
+\draw[->] (m2) -- (s2);
+\draw[->] (s2) -- (m3);
+\draw[->] (m3) -- (s2);
+\draw[->] (s2) -- (m4);
+\draw[->] (s2) -- (m5);
+\end{tikzpicture}
+\caption{Level-1 data flow diagram.}
+\label{fig:dfd-level1}
+\end{figure}

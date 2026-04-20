@@ -1,0 +1,25 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=0.7cm and 1.4cm]
+\tikzstyle{actor}=[draw,rectangle,minimum width=2.2cm,minimum height=0.8cm]
+\tikzstyle{uc}=[draw,ellipse,minimum width=2.8cm,minimum height=0.9cm]
+\node[actor] (analyst) {Analyst};
+\node[actor,below=of analyst] (admin) {Administrator};
+\node[actor,below=of admin] (sched) {Scheduler};
+\node[uc,right=of analyst] (u1) {Run Ingestion};
+\node[uc,below=of u1] (u2) {Run Preprocessing};
+\node[uc,below=of u2] (u3) {Train Models};
+\node[uc,below=of u3] (u4) {View Forecast};
+\node[uc,below=of u4] (u5) {View Risk};
+\draw[-] (analyst) -- (u4);
+\draw[-] (analyst) -- (u5);
+\draw[-] (admin) -- (u1);
+\draw[-] (admin) -- (u2);
+\draw[-] (admin) -- (u3);
+\draw[-] (sched) -- (u1);
+\draw[-] (sched) -- (u2);
+\draw[-] (sched) -- (u3);
+\end{tikzpicture}
+\caption{Use-case diagram.}
+\label{fig:usecase}
+\end{figure}

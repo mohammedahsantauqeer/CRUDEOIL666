@@ -1,0 +1,101 @@
+\chapter{SYSTEM ANALYSIS}
+\section{Feasibility Study}
+System analysis evaluates technical, operational, and economical viability before large-scale deployment. The project goals align with available tooling, dataset accessibility, institutional infrastructure, and student-level implementation effort. The selected Python ecosystem and SQLite-based architecture are lightweight enough for academic environments while still supporting serious experimentation.
+
+\subsection{Technical Feasibility}
+Technical feasibility is high because all required components are open source, well documented, and compatible with standard development environments. Data providers used in this project expose stable interfaces suitable for repeatable collection. The modeling stack can be executed on commodity hardware and does not require specialized enterprise infrastructure.
+
+\subsection{Operational Feasibility}
+Operational feasibility is established by the modular workflow and clear run procedures. Users can refresh data, rebuild features, train models, and inspect results without modifying source internals. The dashboard-centric presentation supports non-developer stakeholders in consuming output for comparative and risk-oriented interpretation.
+
+\subsection{Economical Feasibility}
+The economical feasibility of the project is evaluated using the Intermediate COCOMO model under the Organic mode assumption because the implementation size is modest and developed in a familiar environment. Let the estimated size be $\mathrm{KLOC}=0.70$, the effort adjustment factor be $\mathrm{EAF}=1.20$, and the model constants be $a_i=3.0$, $b_i=1.12$, $c_i=2.5$, and $d_i=0.35$.
+
+\begin{equation}
+E = a_i \times (\mathrm{KLOC})^{b_i} \times \mathrm{EAF}
+\tag{5.1}
+\end{equation}
+
+Substituting values gives
+\begin{equation}
+E = 3.0 \times (0.70)^{1.12} \times 1.20 \approx 2.41\ \text{person-months}.
+\end{equation}
+
+\begin{equation}
+D = c_i \times E^{d_i}
+\tag{5.2}
+\end{equation}
+
+Using the computed effort,
+\begin{equation}
+D = 2.5 \times (2.41)^{0.35} \approx 3.30\ \text{months}.
+\end{equation}
+
+\begin{equation}
+N = \frac{E}{D}
+\tag{5.3}
+\end{equation}
+
+Hence,
+\begin{equation}
+N = \frac{2.41}{3.30} \approx 0.73 \approx 1\ \text{person}.
+\end{equation}
+
+Assuming a nominal monthly expenditure appropriate for the student project setting, the effective estimated cost is approximately \textbf{₹8,500}. The result indicates that the project is economically feasible under academic constraints while preserving scope for model extension.
+
+\begin{table}[htbp]
+\centering
+\caption{COCOMO parameters (Intermediate, Organic mode).}
+\label{tab:cocomo}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+a$_i$ & 3.0 \\
+b$_i$ & 1.12 \\
+c$_i$ & 2.5 \\
+d$_i$ & 0.35 \\
+KLOC & 0.70 \\
+EAF & 1.20 \\
+Estimated Effort (E) & 2.41 person-months \\
+Estimated Duration (D) & 3.30 months \\
+Estimated Staff (N) & 1 person \\
+Estimated Cost & ₹8,500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resource Analysis}
+\begin{table}[htbp]
+\centering
+\caption{Hardware requirements.}
+\label{tab:hardware}
+\begin{tabular}{ll}
+\toprule
+Component & Specification \\
+\midrule
+Processor & Intel i5 / AMD Ryzen 5 or above \\
+RAM & 8 GB minimum, 16 GB recommended \\
+Storage & 20 GB free SSD space \\
+Internet & Stable broadband for API access \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Software requirements.}
+\label{tab:software}
+\begin{tabular}{ll}
+\toprule
+Component & Version / Tool \\
+\midrule
+Operating System & Windows / Linux / macOS \\
+Language & Python 3.10+ \\
+Database & SQLite 3 \\
+Libraries & pandas, numpy, scikit-learn, xgboost, tensorflow \\
+Dashboard & Streamlit \\
+Version Control & Git and GitHub \\
+\bottomrule
+\end{tabular}
+\end{table}

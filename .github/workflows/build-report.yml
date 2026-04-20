@@ -1,0 +1,34 @@
+name: Build report
+on:
+  push:
+    branches: [main]
+    paths: ['report/**', '.github/workflows/build-report.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: report.tex
+          working_directory: report
+          latexmk_use_xelatex: false
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-pdf
+          path: report/report.pdf
+      - name: Publish to release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: report-latest
+          name: Latest report build
+          files: report/report.pdf
+          make_latest: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

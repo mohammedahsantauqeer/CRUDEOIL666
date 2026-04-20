@@ -1,0 +1,46 @@
+\newcommand{\ArchitectureFigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.9cm and 0.9cm,>=Latex]
+\tikzstyle{blk}=[draw,rectangle,minimum height=0.8cm,minimum width=2.2cm,align=center]
+\node[blk] (eia) {EIA};
+\node[blk,right=of eia] (yahoo) {Yahoo};
+\node[blk,right=of yahoo] (fred) {FRED};
+\node[blk,below=of yahoo] (m1) {Module 1\\Ingestion};
+\node[blk,below=of m1] (db) {SQLite};
+\node[blk,right=of db] (m2) {Module 2\\Preprocessing};
+\node[blk,right=of m2] (m3) {Module 3\\Models};
+\node[blk,right=of m3] (m4) {Module 4\\Risk};
+\node[blk,right=of m4] (m5) {Module 5\\Dashboard};
+\node[blk,right=of m5] (usr) {User};
+\draw[->] (eia) -- (m1);
+\draw[->] (yahoo) -- (m1);
+\draw[->] (fred) -- (m1);
+\draw[->] (m1) -- (db);
+\draw[->] (db) -- (m2);
+\draw[->] (m2) -- (m3);
+\draw[->] (m3) -- (m4);
+\draw[->] (m4) -- (m5);
+\draw[->] (m5) -- (usr);
+\end{tikzpicture}
+\caption{High-level block diagram of the proposed system.}
+\label{fig:architecture}
+\end{figure}
+}
+
+\newcommand{\LayeredArchitectureFigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.25cm]
+\tikzstyle{layer}=[draw,rectangle,minimum width=11cm,minimum height=0.9cm,align=center]
+\node[layer] (p) {Presentation Layer};
+\node[layer,below=of p] (a) {Application Layer};
+\node[layer,below=of a] (m) {Model Layer};
+\node[layer,below=of m] (f) {Feature Layer};
+\node[layer,below=of f] (d) {Data Layer};
+\node[layer,below=of d] (i) {Ingestion Layer};
+\end{tikzpicture}
+\caption{Layered architecture of the system.}
+\label{fig:layered-architecture}
+\end{figure}
+}

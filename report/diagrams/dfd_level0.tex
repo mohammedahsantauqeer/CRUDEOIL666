@@ -1,0 +1,23 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=1.5cm and 1.8cm]
+\tikzstyle{entity}=[draw,rectangle,minimum width=2cm,minimum height=0.9cm]
+\tikzstyle{proc}=[draw,ellipse,minimum width=4.5cm,minimum height=1.3cm]
+\tikzstyle{store}=[draw,rectangle,minimum width=2.5cm,minimum height=0.9cm]
+\node[proc] (sys) {Crude Oil Forecasting System};
+\node[entity,left=of sys] (user) {User};
+\node[entity,above=of sys] (eia) {EIA};
+\node[entity,above left=0.7cm and 0.9cm of sys] (yahoo) {Yahoo};
+\node[entity,above right=0.7cm and 0.9cm of sys] (fred) {FRED};
+\node[store,below=of sys] (db) {SQLite Datastore};
+\draw[->] (eia) -- (sys);
+\draw[->] (yahoo) -- (sys);
+\draw[->] (fred) -- (sys);
+\draw[->] (user) -- (sys);
+\draw[->] (sys) -- (user);
+\draw[->] (sys) -- (db);
+\draw[->] (db) -- (sys);
+\end{tikzpicture}
+\caption{Level-0 data flow diagram.}
+\label{fig:dfd-level0}
+\end{figure}

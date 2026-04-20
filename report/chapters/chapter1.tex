@@ -1,0 +1,23 @@
+\chapter{INTRODUCTION}
+Crude oil remains one of the most strategically significant commodities in the global economy, and its short-term price movement affects policy, production planning, hedging, and capital allocation across sectors. In recent years, the increased availability of open macroeconomic and market data, together with advances in machine learning and deep learning, has made it possible to design forecasting systems that are both data-rich and operationally actionable. This report presents the Phase-2 implementation of an integrated framework for forecasting crude oil prices with explainable and risk-aware outputs.
+
+The proposed project addresses a practical gap between academic modeling prototypes and deployable analytical systems. Traditional econometric techniques provide interpretability but often underperform in nonlinear, regime-shifting environments. Pure deep-learning systems can capture complex interactions but are frequently difficult to calibrate and communicate to stakeholders. Our work bridges this divide by constructing a modular pipeline that combines robust data engineering, feature construction, comparative model training, uncertainty analytics, and dashboard-level presentation.
+
+The scope of this phase includes reliable ingestion from multiple sources, standardized storage in SQLite, leakage-aware preprocessing, supervised target construction, model benchmarking, and forecast visualization. The report is organized to move from motivation and prior work through architecture, feasibility, design, methodology, implementation, testing, and conclusions. The overall aim is to deliver a technically sound forecasting stack that can be extended into production in future phases while remaining transparent enough for academic assessment and industrial communication.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\draw (0,0) rectangle (11,4);
+\node at (5.5,3.4) {Data Sources};
+\node at (2,2.3) {EIA};
+\node at (5.5,2.3) {Yahoo Finance};
+\node at (9,2.3) {FRED};
+\draw[->] (2,1.7) -- (3.5,1);
+\draw[->] (5.5,1.7) -- (5.5,1);
+\draw[->] (9,1.7) -- (7.5,1);
+\node at (5.5,0.6) {Integrated Forecasting Pipeline};
+\end{tikzpicture}
+\caption{Conceptual view of crude oil forecasting workflow.}
+\label{fig:concept-intro}
+\end{figure}
