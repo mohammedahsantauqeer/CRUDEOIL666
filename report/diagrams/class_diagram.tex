@@ -1,0 +1,39 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=0.55cm and 0.55cm]
+\tikzstyle{cls}=[draw,rectangle split,rectangle split parts=2,minimum width=2.6cm,text width=2.5cm,align=left]
+\node[cls] (c) {Collector\nodepart{second}abstract};
+\node[cls,right=of c] (e) {EIACollector\nodepart{second}collect()};
+\node[cls,right=of e] (y) {YahooCollector\nodepart{second}collect()};
+\node[cls,right=of y] (f) {FREDCollector\nodepart{second}collect()};
+\node[cls,below=of c] (db) {DatabaseManager\nodepart{second}upsert()};
+\node[cls,right=of db] (a) {Aligner\nodepart{second}align()};
+\node[cls,right=of a] (fb) {FeatureBuilder\nodepart{second}build()};
+\node[cls,right=of fb] (tb) {TargetBuilder\nodepart{second}build()};
+\node[cls,below=of a] (v) {Validator\nodepart{second}validate()};
+\node[cls,right=of v] (mt) {ModelTrainer\nodepart{second}train()};
+\node[cls,right=of mt] (lm) {LinearModel\nodepart{second}predict()};
+\node[cls,right=of lm] (xm) {XGBModel\nodepart{second}predict()};
+\node[cls,right=of xm] (ls) {LSTMModel\nodepart{second}predict()};
+\node[cls,below=of mt] (r) {RiskEngine\nodepart{second}var(), vol()};
+\node[cls,right=of r] (dapp) {DashboardApp\nodepart{second}render()};
+\draw[->] (c) -- (e);
+\draw[->] (c) -- (y);
+\draw[->] (c) -- (f);
+\draw[->] (mt) -- (lm);
+\draw[->] (mt) -- (xm);
+\draw[->] (mt) -- (ls);
+\draw[->] (e) -- (db);
+\draw[->] (y) -- (db);
+\draw[->] (f) -- (db);
+\draw[->] (db) -- (a);
+\draw[->] (a) -- (fb);
+\draw[->] (fb) -- (tb);
+\draw[->] (tb) -- (v);
+\draw[->] (v) -- (mt);
+\draw[->] (mt) -- (r);
+\draw[->] (r) -- (dapp);
+\end{tikzpicture}
+\caption{Class diagram.}
+\label{fig:class-diagram}
+\end{figure}

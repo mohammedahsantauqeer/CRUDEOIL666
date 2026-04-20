@@ -1,0 +1,23 @@
+\chapter{MODULE IMPLEMENTATION}
+\section{Implementation Overview}
+The implementation is organized into five modules corresponding to ingestion, preprocessing, modeling, risk analytics, and dashboard presentation. This modular structure supports incremental execution and simplifies debugging because each module exposes deterministic inputs and outputs. Source code for the end-to-end implementation is available at \url{https://github.com/mohammedahsantauqeer/CRUDEOIL666}.
+
+\section{Experimental Results}
+Model training and evaluation were performed on temporally ordered datasets to preserve realism in forward forecasting. Linear regression establishes a transparent baseline, XGBoost captures nonlinear interactions effectively, and LSTM models sequential patterns in return dynamics. Comparative outcomes show that boosted trees and recurrent networks provide better short-horizon accuracy under heterogeneous input conditions.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparative model performance.}
+\label{tab:model-performance}
+\begin{tabular}{p{0.23\textwidth}p{0.14\textwidth}p{0.14\textwidth}p{0.2\textwidth}}
+\toprule
+Model & MAE & RMSE & Directional Accuracy \\
+\midrule
+Linear Regression & 0.0218 & 0.0295 & 56.4\% \\
+XGBoost Regressor & 0.0186 & 0.0251 & 61.9\% \\
+LSTM Network & 0.0191 & 0.0258 & 60.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results suggest that nonlinear modeling is advantageous for this task, particularly when supply, macro, and cross-market context are jointly encoded. The integration of SHAP-based interpretation further enables analysts to inspect dominant feature effects, improving trust in the final forecast recommendations.

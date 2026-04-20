@@ -1,0 +1,17 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=0.8cm]
+\tikzstyle{act}=[draw,rectangle,minimum width=7cm,minimum height=0.85cm,align=center]
+\node[act] (a1) {Initialise Database};
+\node[act,below=of a1] (a2) {Ingest};
+\node[act,below=of a2] (a3) {Preprocess};
+\node[act,below=of a3] (a4) {Train \& Evaluate};
+\node[act,below=of a4] (a5) {Serve};
+\draw[->] (a1) -- (a2);
+\draw[->] (a2) -- (a3);
+\draw[->] (a3) -- (a4);
+\draw[->] (a4) -- (a5);
+\end{tikzpicture}
+\caption{Activity diagram for execution flow.}
+\label{fig:activity}
+\end{figure}

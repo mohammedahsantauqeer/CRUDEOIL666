@@ -1,0 +1,21 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.8cm and 0.8cm]
+\tikzstyle{ent}=[draw,rectangle split, rectangle split parts=2, minimum width=3.1cm, text width=3cm, align=left]
+\node[ent] (d) {daily\_prices\nodepart{second}\textbf{PK}: date\\wti\_spot\\brent\\sp500};
+\node[ent,right=of d] (w) {weekly\_petroleum\nodepart{second}\textbf{PK}: week\_ending\\stocks\\utilization\\production};
+\node[ent,right=of w] (m) {monthly\_fundamentals\nodepart{second}\textbf{PK}: month\\imports\\exports\\cpi};
+\node[ent,below=of d] (t) {treasury\_yields\nodepart{second}\textbf{PK}: date\\gs10};
+\node[ent,below=of w] (i) {ingestion\_log\nodepart{second}\textbf{PK}: run\_id\\source\\status};
+\node[ent,below=of m] (f) {features\nodepart{second}\textbf{PK}: date\\20 features\\2 targets};
+\draw[-] (d) -- (f);
+\draw[-] (w) -- (f);
+\draw[-] (m) -- (f);
+\draw[-] (t) -- (f);
+\draw[-] (d) -- (i);
+\draw[-] (w) -- (i);
+\draw[-] (m) -- (i);
+\end{tikzpicture}
+\caption{Entity-relationship diagram.}
+\label{fig:er-diagram}
+\end{figure}

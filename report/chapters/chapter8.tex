@@ -1,0 +1,37 @@
+\chapter{DATA SET DESCRIPTION}
+The dataset for this project is assembled from public and programmatically accessible sources that collectively represent market prices, supply-demand fundamentals, and macro-financial context. Data collection spans daily, weekly, and monthly frequencies and is integrated into a unified analytical structure. Source-level quality checks and incremental refresh logging are used to ensure traceability and reproducibility.
+
+\begin{table}[htbp]
+\centering
+\caption{Data source summary.}
+\label{tab:data-sources}
+\begin{tabular}{p{0.16\textwidth}p{0.20\textwidth}p{0.18\textwidth}p{0.30\textwidth}}
+\toprule
+Source & Access Mode & Frequency & Main Variables \\
+\midrule
+EIA & API & Daily/Weekly/Monthly & WTI spot, inventories, production, imports, exports \\
+Yahoo Finance & API wrapper & Daily & Futures, equity proxy, volatility index, dollar proxy \\
+FRED & API & Daily/Monthly & Treasury yield, fed funds, CPI, dollar index \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The feature schema is designed to balance interpretability and predictive utility. Variables include lagged returns, moving statistics, spread relationships, inventory pressure indicators, macro trend signals, and cross-asset context features that have demonstrated relevance in prior studies.
+
+\begin{table}[htbp]
+\centering
+\caption{Feature schema.}
+\label{tab:feature-schema}
+\begin{tabular}{p{0.22\textwidth}p{0.20\textwidth}p{0.44\textwidth}}
+\toprule
+Feature Group & Count & Description \\
+\midrule
+Price dynamics & 6 & Returns, lags, moving averages, momentum windows \\
+Volatility and spread & 4 & Rolling volatility, futures spread, risk proxies \\
+Supply-demand & 5 & Inventory, refinery utilization, production pressure variables \\
+Macro-financial & 5 & Treasury yield, CPI trend, fed funds, dollar-linked variables \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Primary storage entities include \texttt{daily\_prices}, \texttt{weekly\_petroleum}, \texttt{monthly\_fundamentals}, \texttt{treasury\_yields}, \texttt{ingestion\_log}, and \texttt{features}. These entities provide a complete record from raw ingestion to model-ready matrices.

@@ -1,0 +1,8 @@
+\chapter{PROPOSED SYSTEM}
+The proposed system is designed as a modular analytical platform that transforms heterogeneous raw data into forecast and risk outputs suitable for research as well as practitioner use. The architecture separates concerns across ingestion, storage, preprocessing, modeling, risk analytics, and user-facing visualization. This separation improves maintainability, enables controlled experimentation, and supports incremental updates without rewriting the full pipeline.
+
+Data from EIA, Yahoo Finance, and FRED is collected through source-specific collectors and validated before persistence. A relational storage layer in SQLite preserves source granularity and permits traceable refresh operations. The preprocessing layer aligns mixed-frequency signals to a common forecasting index and builds a standardized feature matrix with leakage-safe temporal handling. The modeling layer trains and compares linear, tree-based, and recurrent methods, while the risk layer computes volatility-aware uncertainty indicators. Finally, the dashboard layer provides analysts with forecast trajectories, model diagnostics, and interpretability cues.
+
+The design intentionally balances scientific rigor and deployment practicality. Each module can be executed independently for debugging or jointly for full-system runs. This architecture is therefore suitable for iterative academic evaluation and for staged migration into production-like environments.
+
+\ArchitectureFigure

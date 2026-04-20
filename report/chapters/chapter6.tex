@@ -1,0 +1,16 @@
+\chapter{SYSTEM DESIGN}
+System design formalizes the module boundaries, data contracts, and interactions required to transform heterogeneous market signals into coherent forecast outputs. The design is intentionally layered so that ingestion concerns remain isolated from modeling and presentation concerns, thereby improving maintainability and fault isolation.
+
+The architecture layer defines top-level responsibilities and inter-module dependencies. The data flow layer specifies transformations between source payloads, persistent tables, engineered features, and model predictions. The structural layer maps persistent entities and object interactions that support implementation. Behavioral views capture request-time and batch-time execution logic.
+
+The following diagrams represent the design artifacts used to guide implementation and verification.
+
+\LayeredArchitectureFigure
+
+\input{diagrams/dfd_level0}
+\input{diagrams/dfd_level1}
+\input{diagrams/er_diagram}
+\input{diagrams/usecase}
+\input{diagrams/class_diagram}
+\input{diagrams/sequence}
+\input{diagrams/activity}

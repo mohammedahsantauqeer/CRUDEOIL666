@@ -1,0 +1,36 @@
+\chapter{TESTING}
+Testing for the project was performed at both unit and integration levels to confirm correctness of transformations, stability of data contracts, and consistency of module interactions. Unit tests focus on isolated functions including validators, aligners, feature builders, and storage routines. Integration tests execute complete module chains to verify end-to-end behavior under realistic input conditions.
+
+\begin{table}[htbp]
+\centering
+\caption{Unit testing results.}
+\label{tab:unit-tests}
+\begin{tabular}{p{0.36\textwidth}p{0.14\textwidth}p{0.34\textwidth}}
+\toprule
+Test Case & Status & Observation \\
+\midrule
+Schema validation for ingestion payloads & Pass & All required columns detected correctly \\
+Feature range and leakage checks & Pass & No look-ahead leakage observed \\
+Target construction consistency & Pass & Shift logic matches forecast horizon design \\
+Risk metric computation sanity checks & Pass & VaR and volatility outputs within expected ranges \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Integration testing results.}
+\label{tab:integration-tests}
+\begin{tabular}{p{0.36\textwidth}p{0.14\textwidth}p{0.34\textwidth}}
+\toprule
+Test Scenario & Status & Observation \\
+\midrule
+Ingestion to preprocessing pipeline & Pass & Multi-source alignment completed without schema drift \\
+Preprocessing to model training pipeline & Pass & Model artifacts generated reproducibly \\
+Model outputs to dashboard rendering & Pass & Forecast and risk views loaded with expected values \\
+Full end-to-end rerun idempotency & Pass & Repeated execution preserved stable table behavior \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Testing outcomes indicate that the implementation is stable for the current scope and suitable for extension in future phases.

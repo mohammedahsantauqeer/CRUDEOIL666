@@ -1,0 +1,24 @@
+\chapter{LITERATURE SURVEY}
+The literature on crude oil forecasting spans econometric modeling, statistical learning, nonlinear machine learning, and deep neural forecasting. Early studies established strong macro-financial linkages and demonstrated that oil price behavior is shaped by demand shocks, supply disruptions, speculative dynamics, and monetary conditions. Subsequent work introduced rolling-window and regime-sensitive approaches that better capture structural instability and volatility clustering.
+
+Contemporary studies have increasingly leveraged hybrid and ensemble frameworks. Gradient boosting and recurrent neural methods have shown improved predictive capacity over single-model baselines in many financial time-series tasks, especially when feature sets include market microstructure proxies and macroeconomic indicators. At the same time, explainability frameworks such as SHAP have become important for translating nonlinear model outputs into interpretable feature attributions for policy and risk contexts.
+
+This survey indicates that a high-quality forecasting system must satisfy four requirements simultaneously: source diversity, temporal leakage control, nonlinear predictive modeling, and transparent risk communication. The present project adopts this synthesis by integrating validated external datasets, constructing aligned multi-frequency features, benchmarking machine learning and deep learning methods, and adding uncertainty-oriented outputs suitable for operational decision support.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of related work.}
+\label{tab:related-work}
+\begin{tabular}{p{0.20\textwidth}p{0.18\textwidth}p{0.22\textwidth}p{0.26\textwidth}}
+\toprule
+Author(s) & Method & Domain Focus & Key Finding \\
+\midrule
+Hamilton & Structural analysis & Oil macroeconomics & Oil shocks transmit strongly to growth and inflation. \\
+Kilian and Vigfusson & Nonlinear impulse analysis & Demand-supply decomposition & Asymmetric responses improve explanatory power. \\
+Yu et al. & ANN and hybrids & Commodity forecasting & Nonlinear learners outperform linear baselines in volatile regimes. \\
+Chen et al. & XGBoost family & Financial prediction & Feature interactions improve short-horizon accuracy. \\
+Zhao et al. & LSTM variants & Sequential prediction & Memory architectures capture temporal dependencies effectively. \\
+Lundberg and Lee & SHAP & Explainable AI & Consistent local attributions improve model transparency. \\
+\bottomrule
+\end{tabular}
+\end{table}
